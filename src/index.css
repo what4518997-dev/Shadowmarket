@@ -1,0 +1,990 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #060608;
+  color: #f5f5f5;
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #060608;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f1f24;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2a2a31;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #1f1f24;
+  border-radius: 999px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #2a2a31;
+}
+
+::selection {
+  background: rgba(0, 230, 118, 0.25);
+  color: #ffffff;
+}
+
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* ============================================================
+   STUDIO WHITE LIGHT THEME
+   Activated via html.theme-light class.
+   Dark mode remains the default and is completely unchanged.
+   ============================================================ */
+
+html.theme-light {
+  color-scheme: light;
+}
+
+html.theme-light body {
+  background-color: #f8fafc;
+  background-image: none;
+  color: #0f172a;
+}
+
+html.theme-light ::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+html.theme-light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 8px;
+}
+html.theme-light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+html.theme-light ::selection {
+  background: rgba(5, 150, 105, 0.18);
+  color: #0f172a;
+}
+
+/* --- Base surface overrides --- */
+
+html.theme-light .bg-base,
+html.theme-light .bg-\[\#060608\] {
+  background-color: #f8fafc !important;
+}
+
+html.theme-light .bg-\[\#111114\] {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.theme-light .border-\[\#1F1F24\],
+html.theme-light .border-\[\#1f1f24\] {
+  border-color: #e2e8f0 !important;
+}
+
+html.theme-light .bg-\[\#0A0A0C\],
+html.theme-light .bg-\[\#0a0a0c\] {
+  background-color: #f8fafc !important;
+}
+
+/* --- Dark slab elimination --- */
+
+html.theme-light .bg-zinc-900,
+html.theme-light .bg-zinc-800,
+html.theme-light .bg-zinc-950 {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.theme-light .bg-neutral-950,
+html.theme-light .bg-neutral-900,
+html.theme-light .bg-neutral-800 {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.theme-light .bg-slate-950,
+html.theme-light .bg-slate-900,
+html.theme-light .bg-slate-800 {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.theme-light .bg-gray-950,
+html.theme-light .bg-gray-900,
+html.theme-light .bg-gray-800 {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.theme-light .bg-black {
+  background-color: #ffffff !important;
+}
+
+html.theme-light .bg-black\/70,
+html.theme-light .bg-black\/60,
+html.theme-light .bg-black\/50,
+html.theme-light .bg-black\/80 {
+  background-color: rgba(15, 23, 42, 0.25) !important;
+}
+
+html.theme-light .bg-black\/40,
+html.theme-light .bg-black\/30,
+html.theme-light .bg-black\/20 {
+  background-color: rgba(15, 23, 42, 0.2) !important;
+}
+
+/* Dark hex patterns for custom backgrounds */
+html.theme-light .bg-\[\#08080a\],
+html.theme-light .bg-\[\#0d0d10\],
+html.theme-light .bg-\[\#0e0e12\],
+html.theme-light .bg-\[\#121215\],
+html.theme-light .bg-\[\#16161a\],
+html.theme-light .bg-\[\#18181b\],
+html.theme-light .bg-\[\#1a1a1e\],
+html.theme-light .bg-\[\#1e1e22\],
+html.theme-light .bg-\[\#222226\],
+html.theme-light .bg-\[\#252530\],
+html.theme-light .bg-\[\#2A2A2E\],
+html.theme-light .bg-\[\#2a2a31\] {
+  background-color: #f8fafc !important;
+}
+
+html.theme-light .border-\[\#2A2A2E\],
+html.theme-light .border-\[\#2a2a31\],
+html.theme-light .border-\[\#2a2a2e\] {
+  border-color: #e2e8f0 !important;
+}
+
+html.theme-light .border-\[\#111114\] {
+  border-color: #e2e8f0 !important;
+}
+
+html.theme-light .border-\[\#060608\] {
+  border-color: #e2e8f0 !important;
+}
+
+/* --- Text color overrides --- */
+
+html.theme-light .text-white {
+  color: #0f172a !important;
+}
+
+html.theme-light .text-platinum,
+html.theme-light .text-platinum\/60,
+html.theme-light .text-platinum\/50,
+html.theme-light .text-platinum\/40,
+html.theme-light .text-platinum\/70,
+html.theme-light .text-platinum\/80,
+html.theme-light .text-platinum\/90 {
+  color: #475569 !important;
+}
+
+html.theme-light .text-gray-100,
+html.theme-light .text-gray-200,
+html.theme-light .text-gray-300 {
+  color: #0f172a !important;
+}
+
+html.theme-light .text-gray-400,
+html.theme-light .text-gray-500,
+html.theme-light .text-gray-600,
+html.theme-light .text-gray-700 {
+  color: #64748b !important;
+}
+
+/* --- Emerald / green overrides --- */
+
+html.theme-light .text-\[\#00E676\],
+html.theme-light .text-\[\#00e676\] {
+  color: #047857 !important;
+}
+
+html.theme-light .border-\[\#00E676\]\/40,
+html.theme-light .border-\[\#00e676\]\/40,
+html.theme-light .border-\[\#00E676\]\/30,
+html.theme-light .border-\[\#00e676\]\/30,
+html.theme-light .border-\[\#00E676\]\/50,
+html.theme-light .border-\[\#00e676\]\/50 {
+  border-color: #a7f3d0 !important;
+}
+
+html.theme-light .bg-\[\#00E676\]\/10,
+html.theme-light .bg-\[\#00e676\]\/10,
+html.theme-light .bg-\[\#00E676\]\/15,
+html.theme-light .bg-\[\#00e676\]\/15,
+html.theme-light .bg-\[\#00E676\]\/\[0\.04\],
+html.theme-light .bg-\[\#00e676\]\/\[0\.04\],
+html.theme-light .bg-\[\#00E676\]\/\[0\.06\],
+html.theme-light .bg-\[\#00e676\]\/\[0\.06\] {
+  background-color: #ecfdf5 !important;
+}
+
+html.theme-light .bg-\[\#00E676\]\/20,
+html.theme-light .bg-\[\#00e676\]\/20 {
+  background-color: rgba(4, 120, 87, 0.12) !important;
+}
+
+html.theme-light .bg-\[\#00E676\]\/\[0\.15\],
+html.theme-light .bg-\[\#00e676\]\/\[0\.15\] {
+  background-color: rgba(4, 120, 87, 0.1) !important;
+}
+
+/* --- Amber / gold overrides --- */
+
+html.theme-light .text-amber-400,
+html.theme-light .text-amber-300,
+html.theme-light .text-amber-200,
+html.theme-light .text-amber-500 {
+  color: #b45309 !important;
+}
+
+html.theme-light .border-amber-400\/30,
+html.theme-light .border-amber-400\/40,
+html.theme-light .border-amber-400\/20,
+html.theme-light .border-amber-300\/30,
+html.theme-light .border-amber-300\/40,
+html.theme-light .border-amber-400\/50 {
+  border-color: #fde68a !important;
+}
+
+html.theme-light .bg-amber-400\/10,
+html.theme-light .bg-amber-400\/15,
+html.theme-light .bg-amber-400\/20,
+html.theme-light .bg-amber-400\/\[0\.06\],
+html.theme-light .bg-amber-400\/\[0\.07\],
+html.theme-light .bg-amber-400\/\[0\.08\],
+html.theme-light .bg-amber-400\/5,
+html.theme-light .bg-amber-300\/10,
+html.theme-light .bg-amber-300\/15 {
+  background-color: #fffbeb !important;
+}
+
+html.theme-light .from-amber-400\/\[0\.12\],
+html.theme-light .from-amber-400\/12,
+html.theme-light .from-amber-300\/\[0\.06\],
+html.theme-light .from-amber-300\/6,
+html.theme-light .from-amber-400\/\[0\.1\] {
+  --tw-gradient-from: rgba(253, 230, 138, 0.5) !important;
+}
+
+html.theme-light .to-amber-300\/\[0\.06\],
+html.theme-light .to-amber-300\/6 {
+  --tw-gradient-to: rgba(255, 251, 235, 0.7) !important;
+}
+
+html.theme-light .from-amber-400\/15 {
+  --tw-gradient-from: rgba(253, 230, 138, 0.6) !important;
+}
+
+html.theme-light .to-amber-300\/10 {
+  --tw-gradient-to: rgba(255, 251, 235, 0.5) !important;
+}
+
+/* --- Sky / blue overrides --- */
+
+html.theme-light .text-sky-300,
+html.theme-light .text-sky-400,
+html.theme-light .text-sky-500 {
+  color: #0369a1 !important;
+}
+
+html.theme-light .border-sky-400\/30,
+html.theme-light .border-sky-400\/40,
+html.theme-light .border-sky-300\/30 {
+  border-color: rgba(3, 105, 161, 0.25) !important;
+}
+
+html.theme-light .bg-sky-400\/10,
+html.theme-light .bg-sky-400\/15,
+html.theme-light .bg-sky-400\/\[0\.06\],
+html.theme-light .bg-sky-400\/\[0\.08\],
+html.theme-light .bg-sky-300\/10,
+html.theme-light .bg-sky-300\/15,
+html.theme-light .bg-sky-400\/20 {
+  background-color: rgba(3, 105, 161, 0.06) !important;
+}
+
+/* --- Red / danger overrides --- */
+
+html.theme-light .text-\[\#FF3B3B\],
+html.theme-light .text-red-400,
+html.theme-light .text-red-500 {
+  color: #b91c1c !important;
+}
+
+html.theme-light .border-\[\#FF3B3B\]\/30,
+html.theme-light .border-\[\#FF3B3B\]\/40,
+html.theme-light .border-red-500\/30,
+html.theme-light .border-red-500\/40,
+html.theme-light .border-red-500\/50 {
+  border-color: #fecaca !important;
+}
+
+html.theme-light .bg-\[\#FF3B3B\]\/10,
+html.theme-light .bg-\[\#FF3B3B\]\/15,
+html.theme-light .bg-\[\#FF3B3B\]\/\[0\.04\],
+html.theme-light .bg-\[\#FF3B3B\]\/\[0\.08\],
+html.theme-light .bg-red-500\/10,
+html.theme-light .bg-red-500\/5,
+html.theme-light .bg-red-500\/20 {
+  background-color: #fef2f2 !important;
+}
+
+/* --- Violet overrides --- */
+
+html.theme-light .text-violet-300,
+html.theme-light .text-violet-400,
+html.theme-light .text-violet-500 {
+  color: #6d28d9 !important;
+}
+
+html.theme-light .border-violet-400\/40,
+html.theme-light .border-violet-400\/30 {
+  border-color: rgba(109, 40, 217, 0.25) !important;
+}
+
+html.theme-light .bg-violet-400\/15,
+html.theme-light .bg-violet-400\/10 {
+  background-color: rgba(109, 40, 217, 0.06) !important;
+}
+
+/* --- Orange / flame overrides --- */
+
+html.theme-light .text-\[\#FF6B35\],
+html.theme-light .text-\[\#FF8C42\] {
+  color: #c2410c !important;
+}
+
+html.theme-light .border-\[\#FF6B35\]\/25,
+html.theme-light .border-\[\#FF6B35\]\/30 {
+  border-color: rgba(194, 65, 12, 0.25) !important;
+}
+
+html.theme-light .bg-\[\#FF6B35\]\/10,
+html.theme-light .bg-\[\#FF6B35\]\/20,
+html.theme-light .bg-\[\#FF8C42\]\/\[0\.06\] {
+  background-color: rgba(194, 65, 12, 0.06) !important;
+}
+
+html.theme-light .from-\[\#FF6B35\]\/10 {
+  --tw-gradient-from: rgba(194, 65, 12, 0.08) !important;
+}
+
+html.theme-light .from-\[\#FF6B35\]\/\[0\.1\] {
+  --tw-gradient-from: rgba(194, 65, 12, 0.1) !important;
+}
+
+html.theme-light .to-\[\#FF8C42\]\/\[0\.06\] {
+  --tw-gradient-to: rgba(194, 65, 12, 0.04) !important;
+}
+
+/* --- Emerald (Tailwind emerald-500) overrides --- */
+
+html.theme-light .text-emerald-400,
+html.theme-light .text-emerald-500,
+html.theme-light .text-emerald-600 {
+  color: #047857 !important;
+}
+
+html.theme-light .border-emerald-500\/30,
+html.theme-light .border-emerald-500\/40,
+html.theme-light .border-emerald-500\/50 {
+  border-color: #a7f3d0 !important;
+}
+
+html.theme-light .bg-emerald-500\/10,
+html.theme-light .bg-emerald-500\/20 {
+  background-color: #ecfdf5 !important;
+}
+
+html.theme-light .ring-emerald-500\/40 {
+  --tw-ring-color: rgba(4, 120, 87, 0.4) !important;
+}
+
+/* --- Indigo overrides --- */
+
+html.theme-light .text-indigo-400,
+html.theme-light .text-indigo-500 {
+  color: #4f46e5 !important;
+}
+
+html.theme-light .bg-indigo-500\/10,
+html.theme-light .bg-indigo-500\/20 {
+  background-color: rgba(79, 70, 229, 0.06) !important;
+}
+
+html.theme-light .border-indigo-500\/30,
+html.theme-light .border-indigo-500\/40 {
+  border-color: rgba(79, 70, 229, 0.25) !important;
+}
+
+/* --- Blue overrides --- */
+
+html.theme-light .text-blue-400,
+html.theme-light .text-blue-500 {
+  color: #2563eb !important;
+}
+
+html.theme-light .bg-blue-500\/10,
+html.theme-light .bg-blue-500\/20 {
+  background-color: rgba(37, 99, 235, 0.06) !important;
+}
+
+/* --- Rose overrides --- */
+
+html.theme-light .text-rose-400,
+html.theme-light .text-rose-500 {
+  color: #e11d48 !important;
+}
+
+html.theme-light .bg-rose-500\/10,
+html.theme-light .bg-rose-500\/20 {
+  background-color: rgba(225, 29, 72, 0.06) !important;
+}
+
+/* --- Purple overrides --- */
+
+html.theme-light .text-purple-400,
+html.theme-light .text-purple-500 {
+  color: #7c3aed !important;
+}
+
+/* --- Modal / overlay overrides --- */
+
+html.theme-light .bg-zinc-900 {
+  background-color: #ffffff !important;
+}
+
+/* --- Input / textarea / select overrides --- */
+
+html.theme-light input,
+html.theme-light textarea,
+html.theme-light select {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.theme-light input:focus,
+html.theme-light textarea:focus,
+html.theme-light select:focus {
+  border-color: #059669 !important;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12) !important;
+}
+
+html.theme-light input::placeholder,
+html.theme-light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+html.theme-light input[type='checkbox'] {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* --- Shadow overrides for light mode depth --- */
+
+html.theme-light .shadow-2xl {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -6px rgba(15, 23, 42, 0.07) !important;
+}
+
+html.theme-light .shadow-xl {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -6px rgba(15, 23, 42, 0.07) !important;
+}
+
+html.theme-light .shadow-lg {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -2px rgba(15, 23, 42, 0.06) !important;
+}
+
+html.theme-light .shadow-md {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 8px -2px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* --- Navbar frosted glass --- */
+
+html.theme-light header,
+html.theme-light .sticky {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+/* ============================================================
+   BUTTON TEXT PROTECTION (LIGHT MODE)
+   Only SOLID filled buttons keep white text.
+   Translucent /10 /20 tinted buttons get deep colored text.
+   ============================================================ */
+
+/* --- Solid emerald CTAs: gradient + white text --- */
+html.theme-light .bg-\[\#00E676\],
+html.theme-light .bg-\[\#00e676\] {
+  background: linear-gradient(135deg, #059669 0%, #0d9488 100%) !important;
+  box-shadow: 0 4px 14px -2px rgba(5, 150, 105, 0.35) !important;
+  color: #ffffff !important;
+}
+
+html.theme-light .bg-\[\#00E676\]:hover,
+html.theme-light .bg-\[\#00e676\]:hover {
+  background: linear-gradient(135deg, #047857 0%, #0f766e 100%) !important;
+}
+
+html.theme-light .bg-\[\#00E676\] *,
+html.theme-light .bg-\[\#00e676\] * {
+  color: #ffffff !important;
+}
+
+html.theme-light .bg-\[\#00C853\],
+html.theme-light .bg-\[\#00c853\] {
+  background: linear-gradient(135deg, #059669 0%, #0d9488 100%) !important;
+  color: #ffffff !important;
+}
+
+html.theme-light .bg-\[\#00C853\] *,
+html.theme-light .bg-\[\#00c853\] * {
+  color: #ffffff !important;
+}
+
+html.theme-light .bg-emerald-500,
+html.theme-light .bg-emerald-600 {
+  background: linear-gradient(135deg, #059669 0%, #0d9488 100%) !important;
+  color: #ffffff !important;
+}
+
+html.theme-light .bg-emerald-500 *,
+html.theme-light .bg-emerald-600 * {
+  color: #ffffff !important;
+}
+
+html.theme-light .bg-\[\#FF3B3B\] {
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+}
+
+html.theme-light .bg-\[\#FF3B3B\] * {
+  color: #ffffff !important;
+}
+
+html.theme-light .bg-\[\#FF3B3B\]:hover {
+  background-color: #b91c1c !important;
+}
+
+/* --- Translucent emerald tinted buttons: mint bg + deep emerald text --- */
+html.theme-light .bg-emerald-500\/10,
+html.theme-light .bg-emerald-500\/15,
+html.theme-light .bg-emerald-500\/20,
+html.theme-light .bg-\[\#00E676\]\/10,
+html.theme-light .bg-\[\#00e676\]\/10,
+html.theme-light .bg-\[\#00E676\]\/15,
+html.theme-light .bg-\[\#00e676\]\/15,
+html.theme-light .bg-\[\#00E676\]\/20,
+html.theme-light .bg-\[\#00e676\]\/20 {
+  background-color: #dcfce7 !important;
+  border-color: #86efac !important;
+  color: #047857 !important;
+}
+
+html.theme-light .bg-emerald-500\/10 *,
+html.theme-light .bg-emerald-500\/15 *,
+html.theme-light .bg-emerald-500\/20 *,
+html.theme-light .bg-\[\#00E676\]\/10 *,
+html.theme-light .bg-\[\#00e676\]\/10 *,
+html.theme-light .bg-\[\#00E676\]\/15 *,
+html.theme-light .bg-\[\#00e676\]\/15 *,
+html.theme-light .bg-\[\#00E676\]\/20 *,
+html.theme-light .bg-\[\#00e676\]\/20 * {
+  color: #047857 !important;
+}
+
+/* --- Translucent red/rose tinted buttons: rose bg + deep crimson text --- */
+html.theme-light .bg-red-500\/10,
+html.theme-light .bg-red-500\/15,
+html.theme-light .bg-red-500\/20,
+html.theme-light .bg-rose-500\/10,
+html.theme-light .bg-rose-500\/15,
+html.theme-light .bg-rose-500\/20,
+html.theme-light .bg-\[\#FF3B3B\]\/10,
+html.theme-light .bg-\[\#FF3B3B\]\/15,
+html.theme-light .bg-\[\#FF3B3B\]\/20 {
+  background-color: #fee2e2 !important;
+  border-color: #fca5a5 !important;
+  color: #b91c1c !important;
+}
+
+html.theme-light .bg-red-500\/10 *,
+html.theme-light .bg-red-500\/15 *,
+html.theme-light .bg-red-500\/20 *,
+html.theme-light .bg-rose-500\/10 *,
+html.theme-light .bg-rose-500\/15 *,
+html.theme-light .bg-rose-500\/20 *,
+html.theme-light .bg-\[\#FF3B3B\]\/10 *,
+html.theme-light .bg-\[\#FF3B3B\]\/15 *,
+html.theme-light .bg-\[\#FF3B3B\]\/20 * {
+  color: #b91c1c !important;
+}
+
+/* --- Translucent amber tinted buttons: soft amber bg + deep bronze text --- */
+html.theme-light .bg-amber-400\/10,
+html.theme-light .bg-amber-400\/15,
+html.theme-light .bg-amber-400\/20,
+html.theme-light .bg-amber-300\/10,
+html.theme-light .bg-amber-300\/15 {
+  background-color: #fef3c7 !important;
+  border-color: #fcd34d !important;
+  color: #b45309 !important;
+}
+
+html.theme-light .bg-amber-400\/10 *,
+html.theme-light .bg-amber-400\/15 *,
+html.theme-light .bg-amber-400\/20 *,
+html.theme-light .bg-amber-300\/10 *,
+html.theme-light .bg-amber-300\/15 * {
+  color: #b45309 !important;
+}
+
+/* --- Badge / pill text for light mode legibility --- */
+
+html.theme-light .text-\[\#9CA3AF\],
+html.theme-light .text-\[\#9ca3af\] {
+  color: #64748b !important;
+}
+
+/* Keep button text white on dark-action buttons */
+html.theme-light .text-\[\#060608\] {
+  color: #ffffff !important;
+}
+
+/* --- Divided border overrides for light mode --- */
+
+html.theme-light .divide-\[\#1F1F24\]\/50 > *,
+html.theme-light .divide-\[\#1f1f24\]\/50 > * {
+  border-color: #e2e8f0 !important;
+}
+
+html.theme-light .border-dashed {
+  border-color: #e2e8f0 !important;
+}
+
+/* --- Glass overlay pills on product cards --- */
+
+html.theme-light .backdrop-blur-sm,
+html.theme-light .backdrop-blur-md,
+html.theme-light .backdrop-blur-lg {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+/* ============================================================
+   COMPONENT-SPECIFIC LIGHT MODE FIXES
+   ============================================================ */
+
+/* --- Navbar avatar circle: deep ink fill + white letter --- */
+html.theme-light .from-\[\#242427\] {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+}
+
+html.theme-light .from-\[\#242427\] .bg-\[\#111114\] {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+}
+
+html.theme-light .from-\[\#242427\] .bg-\[\#111114\] * {
+  color: #ffffff !important;
+}
+
+/* --- Active nav tab icons: deep emerald on mint --- */
+html.theme-light .bg-\[\#00E676\]\/10.text-\[\#00E676\],
+html.theme-light .bg-\[\#00e676\]\/10.text-\[\#00e676\] {
+  background-color: #dcfce7 !important;
+  border-color: #86efac !important;
+  color: #047857 !important;
+  box-shadow: 0 0 8px rgba(4, 120, 87, 0.12) !important;
+}
+
+/* --- Wallet VIP hero card: Obsidian-Trimmed Pearl Vault --- */
+html.theme-light .from-\[\#111114\] {
+  --tw-gradient-from: #ffffff !important;
+}
+
+html.theme-light .via-\[\#0a0a0c\] {
+  --tw-gradient-via: #f0fdf4 !important;
+}
+
+html.theme-light .to-\[\#060608\] {
+  --tw-gradient-to: #eef2ff !important;
+}
+
+html.theme-light .from-\[\#0f1512\] {
+  --tw-gradient-from: #ffffff !important;
+}
+
+html.theme-light .from-\[\#1a1410\] {
+  --tw-gradient-from: #fffbeb !important;
+}
+
+/* --- Transmit broadcaster form: clean white card --- */
+html.theme-light .bg-\[\#121214\]\/80 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06) !important;
+}
+
+html.theme-light .border-\[\#27272a\] {
+  border-color: #e2e8f0 !important;
+}
+
+/* --- Transmit info card: clean light surface --- */
+html.theme-light .bg-\[\#111114\]\/60 {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* --- ConsumerOrders warning: deep burnished amber --- */
+html.theme-light .text-amber-200,
+html.theme-light .text-amber-200\/90 {
+  color: #92400e !important;
+}
+
+html.theme-light .text-amber-400\/80 {
+  color: #b45309 !important;
+}
+
+/* ============================================================
+   MARKETPLACE HERO BAND & COMMERCE POLISH
+   ============================================================ */
+
+/* Hero band — dark mode (default): obsidian → emerald → indigo luminous */
+.market-hero {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(0, 230, 118, 0.16), transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.18), transparent 50%),
+    linear-gradient(135deg, #060608 0%, #064e3b 45%, #0d9488 72%, #4f46e5 100%);
+}
+
+/* Hero band — light mode: ocean → emerald → indigo vivid */
+html.theme-light .market-hero {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.22), transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(253, 230, 138, 0.2), transparent 50%),
+    linear-gradient(135deg, #065f46 0%, #0d9488 50%, #4f46e5 100%);
+}
+
+.market-hero .hero-title {
+  color: #ffffff;
+}
+
+.market-hero .hero-sub {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.market-hero .hero-pill {
+  color: #fbbf24;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+}
+
+/* Solid vibrant CTA: emerald-teal gradient with white text (both themes) */
+.cta-vibrant {
+  background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px -2px rgba(5, 150, 105, 0.4);
+  border: none;
+}
+
+.cta-vibrant:hover {
+  background: linear-gradient(135deg, #047857 0%, #0f766e 100%);
+  box-shadow: 0 6px 20px -2px rgba(5, 150, 105, 0.5);
+}
+
+.cta-vibrant,
+.cta-vibrant * {
+  color: #ffffff !important;
+}
+
+/* Royal indigo-violet CTA variant */
+.cta-royal {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px -2px rgba(99, 102, 241, 0.4);
+  border: none;
+}
+
+.cta-royal:hover {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+}
+
+.cta-royal,
+.cta-royal * {
+  color: #ffffff !important;
+}
+
+/* No-scrollbar utility for horizontal strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Product card ribbon — solid emerald, white text in both themes */
+.ribbon-bounty {
+  background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
+}
+
+.ribbon-bounty,
+.ribbon-bounty * {
+  color: #ffffff !important;
+}
+
+/* Credit ribbon — vivid amber-gold, dark text stays readable in both themes */
+.ribbon-credit {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(120, 53, 15, 0.45);
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.35);
+}
+
+.ribbon-credit,
+.ribbon-credit * {
+  color: #ffffff !important;
+}
+
+/* Image placeholder canvas — subtle multi-tone gradient with monogram */
+.img-placeholder {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(0, 230, 118, 0.1), transparent 55%),
+    radial-gradient(circle at 75% 75%, rgba(99, 102, 241, 0.1), transparent 55%),
+    linear-gradient(150deg, #16161a 0%, #1e1e24 50%, #16161a 100%);
+}
+
+html.theme-light .img-placeholder {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(5, 150, 105, 0.1), transparent 55%),
+    radial-gradient(circle at 75% 75%, rgba(99, 102, 241, 0.1), transparent 55%),
+    linear-gradient(150deg, #f1f5f9 0%, #e2e8f0 50%, #f1f5f9 100%);
+}
+
+/* Glass badges on product images stay glassy in both themes */
+.glass-badge {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff !important;
+}
+
+.glass-badge,
+.glass-badge * {
+  color: #ffffff !important;
+}
+
+/* Vault banner — warm gold-amber accent strip, crisp in both themes */
+.vault-banner {
+  background: linear-gradient(135deg, #78350f 0%, #b45309 55%, #92400e 100%);
+}
+
+.vault-banner-text {
+  color: #ffffff !important;
+}
+
+.vault-banner-text *,
+.vault-banner .vault-banner-text * {
+  color: #ffffff !important;
+}
+
+html.theme-light .vault-banner {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 55%, #b45309 100%);
+}
+
+html.theme-light .vault-banner-text,
+html.theme-light .vault-banner .vault-banner-text,
+html.theme-light .vault-banner-text * {
+  color: #ffffff !important;
+}
+
+/* Metallic Vault Hero Card — dark emerald → teal → deep indigo, works in both themes */
+.vault-hero {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.14), transparent 45%),
+    radial-gradient(circle at 88% 85%, rgba(253, 230, 138, 0.12), transparent 45%),
+    linear-gradient(135deg, #064e3b 0%, #0f766e 50%, #312e81 100%);
+}
+
+.vault-hero .vault-hero-title,
+.vault-hero .vault-hero-title * {
+  color: #ffffff !important;
+}
+
+.vault-hero .vault-hero-sub {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.vault-hero .vault-hero-label {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+/* Boost comparison bars */
+.boost-bar-cash {
+  background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+}
+
+.boost-bar-credit {
+  background: linear-gradient(135deg, #059669 0%, #0d9488 50%, #f59e0b 100%);
+}
+
+/* Frosted dark pill over product images — crisp white text in both themes */
+.frost-pill {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.frost-pill,
+.frost-pill * {
+  color: #ffffff !important;
+}
+
+/* Inactive order filter pills — crisp in light mode */
+html.theme-light .bg-zinc-900\/70 {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #334155 !important;
+}

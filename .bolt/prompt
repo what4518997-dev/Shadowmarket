@@ -1,0 +1,47 @@
+SHADOWMARKET STRICT PRESERVATION RULES (ALWAYS ENFORCE — REPLY IN ENGLISH)
+
+1. DATABASE SOURCE OF TRUTH (NEVER USE BOLT DATABASE):
+- This app connects ONLY to my external Supabase project configured in `src/lib/supabase.ts`:
+  * URL: `https://xjsxryciyfmvlhadpuqj.supabase.co`
+  * Anon Key: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhqc3hyeWNpeWZtdmxoYWRwdXFqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk3MzE2NDksImV4cCI6MjEwNTMwNzY0OX0.bEWiT-A2s3UPG-MmF4VM4GNs-emNz9o1msSlUgfieEM`
+- NEVER call or run Bolt's `Executed SQL` / Bolt Database tool to inspect, verify, or alter tables or columns—that tool points to a separate sandbox database, NOT `xjsxryciyfmvlhadpuqj.supabase.co`.
+- NEVER strip columns or run migrations based on Bolt Database checks.
+- NEVER modify `src/lib/supabase.ts` or `.env` (verify they use the URL/key above and leave them untouched).
+- NEVER run database migrations, drop/alter tables, delete Supabase rows, or modify existing Postgres RLS policies (`is_superadmin`, `is_my_uid`, `is_my_email`, `is_brand_owner`, `current_user_role`).
+- There is NO `public.notifications` table in Supabase; derive Consumer and Brand notifications from live Supabase tables (`public.pitches`, `public.buyer_intents`, `public.keyword_alerts`, `public.orders`) and store only read notification IDs in `localStorage` under `shadowmarket_read_notifs_${user.id}`.
+
+2. PROTECTED MODULES & BUSINESS LOGIC (NEVER BREAK):
+- `boost_bounty_to_brand_tokens` RPC calls & Wallet 1.25x (+25%) conversion math
+- `src/utils/courierTracking.ts`
+- `src/utils/waveMath.ts`
+- `src/utils/vipPitchesEvent.ts` (and `VipPitchesView` body portal / `triggerOpenVipPitches` global event)
+- `src/utils/variantStock.ts`
+- `src/utils/netCashBounty.ts`
+- `src/utils/authPortalLock.ts`
+- `src/utils/productDisplay.ts` (`getOrderProductTitle`, `getOrderProductImage` — keep custom test text working without strict URL regex rejection — and `getIntentKeyword`)
+- Seller Verification Gate
+
+3. AUTH, PORTAL ISOLATION & PERFORMANCE (DO NOT REGRESS):
+- Keep strict Consumer vs. Brand portal separation via `signInForPortal` and `authPortalLock`.
+- Keep `authError` inside `AuthContext` so remounts never wipe `"Incorrect email or password."` or wrong-portal banners; never let a global loading gate unmount sign-in forms during submit.
+- Keep `AuthContext.Provider` value and callbacks memoized (`useMemo`/`useCallback`). Initial `getSession()`/`onAuthStateChange` effect must run once (`[]`), and data-fetching effects must depend only on stable primitives (`user?.id`, `role`).
+
+4. ZERO-LEAK PER-ACCOUNT ISOLATION:
+- Always fetch profiles strictly with `.eq('id', user.id).maybeSingle()`. Never use hardcoded brand fallbacks (e.g., `"NOIR ATELIER"`), hardcoded product strings/UUIDs (e.g., `"Skateboard"`), or blind index-0 (`[0]`) fallbacks.
+- Keep `key={user?.id || 'guest'}` on the authenticated portal wrapper in `App.tsx`.
+- On `signOut()` or `user?.id` change: reset all user-scoped state immediately, unsubscribe all Supabase Realtime channels (`supabase.removeChannel`), scope user `localStorage` keys by `${user.id}`, and guard async effects with `let cancelled = false`.
+
+5. VERIFIED LIVE SUPABASE SCHEMA & CORE WORKFLOWS:
+- `public.products`: `brand_id` is the populated owner column (`seller_id`/`user_id` may be null on legacy rows; always write both `brand_id` and `seller_id` on new products). Public Consumer Feed shows all verified products; Brand Inventory filters strictly to the logged-in brand.
+- `public.orders`: Always sort NEWEST FIRST (`created_at DESC` in SQL and JS) with no small `.limit()`/`.slice()`. Save `product_name`, `product_title`, `product_image`, and `image_url` on checkout INSERT. All 3 Consumer checkout paths (Direct Buy Now, VIP Offer Mode, Shopping Bag) redirect straight to Orders on success.
+- `public.buyer_intents`: Keywords live in `search_query` and `title` (`query` may be null on older rows; write all 3 on insert). Realtime is enabled on `public.buyer_intents`. Brand Portal Keyword Volume Inspector MUST fetch all marketplace active intents (never filter by `buyer_id === user.id` for brands, and never flip intent status to hide already-pitched buyers into `0 Buyers`).
+- Intent deletion on checkout: Only touch the logged-in consumer's own intent, strictly by exact `sourceIntentId` or a genuine non-empty (`>= 2 chars`) `getIntentKeyword` title match. Never delete unrelated intents.
+- `public.pitches`: Live table contains `brand_id`, `brand_name`, `product_id`, `product_title`, `product_image`, `intent_id`, `offer_price`, `original_price`, `baseline_price`, `bounty_amount`, `stake_amount`, `baseline_bounty`, `offered_sizes`, `offered_colors`, `status`, `campaign_status`, `created_at`, `expires_at`, `duration_hours`, `consumer_id`, `recipient_id`, `target_user_id`, `consumer_email`, `buyer_email`.
+  * Brand pitch inserts must write all target buyer fields (`consumer_id`, `recipient_id`, `target_user_id`, `consumer_email`, `buyer_email`, `intent_id`) plus explicit `duration_hours` and `expires_at` computed from the chosen duration.
+  * Brand Active Campaigns (`BrandRadar.tsx`) MUST read directly from `public.pitches` filtered by `brand_id === user.id` and live `expires_at > now` (never local-only state, and never drop rows with null `campaign_id`). Wait for `role === 'brand'` before filtering.
+  * Consumer notifications & Realtime match across ID columns, email columns, and `intent_id`; clicking a pitch notification opens `VipPitchesView` via `triggerOpenVipPitches`.
+- `public.keyword_alerts`: Live table contains `id`, `brand_id`, `keyword`, `created_at`. Persisted per brand (`brand_id = user.id`), shared via `MarketContext`, matched against live & Realtime `public.buyer_intents` to trigger Brand Notification Bell badges and live toasts, and clicking an alert opens `BrandRadar` pre-filled with that keyword.
+
+6. EDIT DISCIPLINE:
+- Make surgical edits ONLY to files directly required by the current prompt. Do not refactor unrelated screens or contexts.
+- Always run `npm run build` after edits and confirm zero TypeScript or Vite errors.
